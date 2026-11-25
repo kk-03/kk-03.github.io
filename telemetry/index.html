@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F1 Telemetry Dashboard</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #15151e;
+      color: #9a9ab0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100vh;   /* fallback for older browsers */
+      height: 100dvh;  /* fits phone screens with browser toolbars */
+      border: 0;
+    }
+    .open-link {
+      position: fixed;
+      right: 12px;
+      bottom: 10px;
+      font-size: 12px;
+      color: #9a9ab0;
+      background: rgba(21, 21, 30, 0.85);
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .open-link:hover { color: #f0f0f5; }
+  </style>
+</head>
+<body>
+  <!-- Replace kk-f1-telemetry (2 places) with your Streamlit app's name -->
+  <iframe
+    src="https://kk-f1-telemetry.streamlit.app/?embed=true"
+    title="F1 Telemetry Dashboard"
+    allow="clipboard-write; fullscreen"
+  ></iframe>
+
+  <a class="open-link" href="https://kk-f1-telemetry.streamlit.app" target="_blank" rel="noopener">
+    Open full screen ↗
+  </a>
+</body>
+</html>
