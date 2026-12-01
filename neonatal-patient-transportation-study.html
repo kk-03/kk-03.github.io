@@ -43,7 +43,6 @@
         </div>
       </div>
       <a href="index.html#contact">Contact</a>
-      
     </nav>
     <!--Removing Resume Button-->
     <!--<a class="resume-stamp resume-stamp--small" href="#" target="_blank" rel="noopener">
@@ -53,76 +52,114 @@
 </header>
 
 <main>
-  <section class="section" style="border-top:none; padding-top:clamp(48px,9vw,88px);">
-    <a href="index.html#projects" class="project-link" style="margin-bottom:32px; display:inline-block;">← Back to projects</a>
+  <section class="section pd-top">
+    <a href="index.html#projects" class="project-link pd-back">← Back to projects</a>
 
-    <div class="hero-meta" style="margin-bottom:28px;">
+    <div class="hero-meta">
       <span>SHEET 02</span>
       <span>PROJECT DETAIL</span>
       <span>REV. 2026</span>
     </div>
 
-    <h1 style="font-family:var(--display); font-size:clamp(2rem,5vw,3.2rem); margin-bottom:16px;">Neonatal Patient Transportation Project</h1>
-    <p style="max-width:90ch; color:var(--ink-soft); font-size:1.1rem; margin-bottom:32px;">
-      This study explores the effects of sustained acceleration and shock on neonatal patients being transported in ground ambulances.
+    <h1 class="pd-title">Neonatal Patient Transportation Project</h1>
+    <p class="pd-lead">
+      This study characterizes the sustained accelerations, from braking, cornering and accelerating, that neonatal patients experience during ground ambulance transport, and builds the basis for reproducing them on a 6-DOF motion platform.
     </p>
 
-    <div class="tag-row" style="margin-bottom:48px;">
+    <div class="tag-row">
       <span class="tag">Engineering Dynamics</span>
       <span class="tag">Research</span>
-      <span class="tag">Testing</span>
-      <span class="tag">Data Analysis</span>
+      <span class="tag">Data Acquisition</span>
+      <span class="tag">Signal Processing</span>
+      <span class="tag">MATLAB</span>
     </div>
 
-    <div class="about-photo" aria-hidden="true" style="aspect-ratio:16/9; max-width:1000px; margin-bottom:48px;">
-      <img src="images/neonatal/data_browser.png" alt="">
-      <span class="about-photo-label">FIG. 1 — Data Browser and Cut-off Freq. Comparison</span>
+    <!-- QUICK FACTS — same strip as the FSAE page -->
+    <dl class="spec-list fs-facts">
+      <div><dt>Data recorded</dt><dd>~3.5 h (1.74 h driving analysed)</dd></div>
+      <div><dt>Sensors</dt><dd>2 × IMU (~1 kHz) + GPS</dd></div>
+      <div><dt>Tools</dt><dd>MATLAB</dd></div>
+      <div><dt>Status</dt><dd>In progress</dd></div>
+    </dl>
+
+    <!-- MAIN FIGURE — pending approval. When cleared, swap the frame for:
+         <a href="images/neonatal/data_browser.png"><div class="proj-fig-frame"><img src="images/neonatal/data_browser.png" alt="..."></div></a>
+         and add proj-fig--plot back to the <figure> class. -->
+    <figure class="proj-fig">
+      <div class="proj-fig-frame is-empty is-pending"></div>
+      <figcaption><span>FIG. 1</span>Data browser and cut-off frequency comparison</figcaption>
+    </figure>
+
+    <div class="pd-body">
+      <h2>The problem</h2>
+      <p>Most research on neonatal patient transport looks at noise and vibration, but there's a gap in research on the sustained accelerations from braking, cornering and accelerating in ground ambulances. This study measures those loads so their effect on a neonatal patient can be reproduced and studied in the lab.</p>
+
+      <h2>What I did</h2>
+      <ul>
+        <li>Processed ~3.5 hours of field data from two IMU loggers (vehicle floor and transport incubator, ~1 kHz) and a GPS logger in MATLAB.</li>
+        <li>Synchronized all three sources: fixed a GPS time-zone error and estimated clock offsets by correlating GPS turn rate with the gyroscope.</li>
+        <li>Split the record into individual transports automatically using GPS speed, and detected transports where the incubator wasn't in the vehicle.</li>
+        <li>Tested Winter's residual analysis for filter selection, found it unsuitable for vehicle data, and replaced it with a cut-off sensitivity study, settling on a <span class="redact">REDACTED</span> zero-phase Butterworth filter.</li>
+        <li>Built an event-detection algorithm (hysteresis thresholds) and measured event rates, time above each level, rainflow cycles (ASTM E1049), event durations and 10–90% onset rates.</li>
+        <li>Wrote MATLAB code to generate 6-DOF drive files for a MOOG motion platform using tilt coordination, the same technique flight simulators use to fake sustained loads.</li>
+      </ul>
+
+      <h2>Findings so far</h2>
+      <p>The field data analysis is complete, motion platform testing is underway. Specific values are held back until the results are cleared for publication.</p>
     </div>
 
-    <div style="max-width:90ch;">
-      <h2 style="font-size:1.3rem; margin-bottom:12px;">The problem</h2>
-      <p style="color:var(--ink-soft); margin-bottom:32px;">Most research on neonatal patient transport reviews the effects of noise and vibration, but there seems to be a gap in research on sustained acceleration and shocks that can occur during braking, cornering and acceleration in ground ambulances. This study looks to explore the effects that these might have on the well-being of a neonatal patient.</p>
+    <!-- KEY FINDINGS — same card grid as the FSAE takeaways -->
+    <ul class="fs-takeaways pd-grid">
+      <li><strong>Cornering is the worst case</strong>Lateral loads were the most severe, reaching <span class="redact">REDACTED</span> at the incubator, and weren't reduced between the vehicle floor and the incubator.</li>
+      <li><strong>Vertical loads are damped</strong>Sustained vertical loading was much lower at the incubator than at the floor.</li>
+      <li><strong>Slow, sustained events</strong>Horizontal events typically lasted <span class="redact">REDACTED</span> with gentle onsets (mostly under <span class="redact">REDACTED</span>), far beyond the 0.2 s boundary between sustained and abrupt loading.</li>
+      <li><strong>In progress</strong>Reproducing the recorded loads on a MOOG 6-DOF motion platform and comparing the accelerations at the platform base, the incubator and a neonatal manikin. Impulsive events will be analysed after that.</li>
+    </ul>
 
-      <h2 style="font-size:1.3rem; margin-bottom:12px;">What I built</h2>
-      <p style="color:var(--ink-soft); margin-bottom:32px;">I have reviewed 4 hours of ambulance transport including accelerometer, gyro and GPS data. Processing this data before performing any analysis is essential. First I wanted to determine how to filter it. I did this by determining a cut-off frequency... More to come later!</p>
+    <div class="pd-body">
+      <h2>Engineering decisions</h2>
+      <h3>Rejecting Winter's method</h3>
+      <p>Winter's residual analysis is the standard way to pick a cut-off frequency in biomechanics, but it assumes the signal and noise separate cleanly in frequency. Vehicle data doesn't behave that way, so I replaced it with a sensitivity study of how much signal each cut-off keeps.</p>
+      <h3>Reading the spectrum</h3>
+      <p>The power spectra show distinct peaks from body bounce and wheel hop, plus a higher-frequency peak I possibly related to the drivetrain but I am still investigating.</p>
 
-      <h2 style="font-size:1.3rem; margin-bottom:12px;">Result</h2>
-      <p style="color:var(--ink-soft); margin-bottom:32px;">This project is currently underway. I will update this once I have more to show!</p>
-
-      <!-- GALLERY — copy a <figure> block to add more photos.
-           Put the image files in images/neonatal/ and match the names below.
-           Any photo that doesn't exist yet shows as a "PHOTO TO COME" box. -->
-      <h2 style="font-size:1.3rem; margin-bottom:12px;">Gallery</h2>
-      <div class="proj-gallery">
-        <figure class="proj-fig">
-          <a href="images/neonatal/transport1.png">
-            <div class="proj-fig-frame">
-              <img src="images/neonatal/transport1.png" alt="Transport 1 Data Analysis">
-            </div>
-          </a>
-          <figcaption>Transport 1 Data Analysis</figcaption>
-        </figure>
-        <figure class="proj-fig">
-          <a href="images/neonatal/gps_map.png">
-            <div class="proj-fig-frame">
-              <img src="images/neonatal/gps_map.png" alt="Transport Map">
-            </div>
-          </a>
-          <figcaption>Transport Map</figcaption>
-        </figure>
-        <figure class="proj-fig">
-          <a href="images/neonatal/transport_events.png">
-            <div class="proj-fig-frame">
-              <img src="images/neonatal/transport_events.png" alt="Transport Acceleration Events per Hour">
-            </div>
-          </a>
-          <figcaption>Transport Acceleration Events per Hour</figcaption>
-        </figure>
-      </div>
-
-      <!-- Removed Repo Button Temporarily -->
-      <!-- <a href="#" class="btn btn-primary" target="_blank" rel="noopener">View live / repo →</a> -->
+      <h2>Gallery</h2>
     </div>
+
+    <!-- GALLERY — figures are placeholders until results are cleared for publication.
+         The file each one will use is noted in a comment. To release a figure, replace its
+         empty frame with:
+         <a href="images/neonatal/FILE.png"><div class="proj-fig-frame"><img src="images/neonatal/FILE.png" alt="CAPTION"></div></a> -->
+    <div class="proj-gallery proj-gallery--contain pd-gallery">
+      <figure class="proj-fig">
+        <!-- images/neonatal/gps_map.png -->
+        <div class="proj-fig-frame is-empty is-pending"></div>
+        <figcaption><span>FIG. 2</span>Field test route, split automatically into transports from GPS speed</figcaption>
+      </figure>
+      <figure class="proj-fig">
+        <!-- images/neonatal/cutoff_sensitivity.png -->
+        <div class="proj-fig-frame is-empty is-pending"></div>
+        <figcaption><span>FIG. 3</span>How much signal survives each filter cut-off</figcaption>
+      </figure>
+      <figure class="proj-fig">
+        <!-- images/neonatal/transport_events.png -->
+        <div class="proj-fig-frame is-empty is-pending"></div>
+        <figcaption><span>FIG. 4</span>Acceleration events per hour, vehicle floor vs incubator</figcaption>
+      </figure>
+      <figure class="proj-fig">
+        <!-- images/neonatal/peak_vs_onset.png -->
+        <div class="proj-fig-frame is-empty is-pending"></div>
+        <figcaption><span>FIG. 5</span>Each event's peak against how quickly it builds</figcaption>
+      </figure>
+      <figure class="proj-fig">
+        <!-- images/neonatal/transport2_record.png -->
+        <div class="proj-fig-frame is-empty is-pending"></div>
+        <figcaption><span>FIG. 6</span>Transport 2: raw vs filtered signals for all six channels plus GPS speed</figcaption>
+      </figure>
+    </div>
+
+    <!-- Removed Repo Button Temporarily -->
+    <!-- <div class="pd-actions"><a href="#" class="btn btn-primary" target="_blank" rel="noopener">View live / repo →</a></div> -->
   </section>
 </main>
 

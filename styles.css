@@ -1143,3 +1143,28 @@ section[id] { scroll-margin-top: 72px; }
   .pd-gallery { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .pd-gallery figcaption { display: none; }
 }
+
+/* Redacted values (pending release) */
+.redact {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  letter-spacing: 0.06em;
+  color: var(--blue-soft);
+  white-space: nowrap;
+}
+.redact::before { content: "["; }
+.redact::after  { content: "]"; }
+
+/* Figures held back until results are cleared */
+.proj-fig-frame.is-pending {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 10px, var(--paper) 10px 11px),
+    var(--paper-card);
+}
+.proj-fig-frame.is-pending::after {
+  content: "AWAITING APPROVAL PRIOR TO RELEASE";
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 0 16px;
+  line-height: 1.6;
+}
