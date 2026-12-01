@@ -1168,3 +1168,7 @@ section[id] { scroll-margin-top: 72px; }
   padding: 0 16px;
   line-height: 1.6;
 }
+
+/* Bullet lists in project page text (matches .role-card lists) */
+.pd-body ul { margin: 0 0 16px; padding-left: 18px; color: var(--ink-soft); }
+.pd-body li { margin-bottom: 6px; }
